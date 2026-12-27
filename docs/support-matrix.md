@@ -43,7 +43,7 @@ The "What happens" column uses these words:
   you can check for them yourself.
 - **Skipped** and **Failed.** The whole BuildConfig is not converted. See the next section.
 
-Warnings are quoted in the [Warning reference](#warning-reference) at the end, keyed [W1](#w1) to [W85](#w85). Each number is an anchor: `#w12` jumps to [W12](#w12).
+Warnings are quoted in the [Warning reference](#warning-reference) at the end, keyed [W1](#w1) to [W88](#w88). Each number is an anchor: `#w12` jumps to [W12](#w12).
 In the quotes, `…` marks a value the plugin fills in, such as a BuildConfig name.
 
 ## What stops a BuildConfig from converting
@@ -451,3 +451,6 @@ backticks, because a backtick-quoted string in a row is read as a live warning t
 | <a id="w83" name="w83"></a>W83 | `BuildConfig …/… sets sourceStrategy.env … from a fieldRef or resourceFieldRef. OpenShift read these from the Build object. Shipwright reads them from the BuildRun pod, so metadata.name and labels give the pod's values. Check that the build still gets the value it expects` |
 | <a id="w84" name="w84"></a>W84 | `BuildConfig …/… sets sourceStrategy.env … from an optional Secret or ConfigMap key. The entry stays in build-env because the plugin cannot check the target offline. If the key is missing there, Kubernetes leaves the variable unset, the kubelet leaves the literal text $(NAME) in the build-env value, and s2i puts that literal text into the image, where OpenShift left the variable unset. Make sure the key exists, or drop the entry` |
 | <a id="w85" name="w85"></a>W85 | `BuildConfig …/… sets … in its strategy env and in source.git proxyConfig. The strategy env value was kept and the Git proxy value was not added. On OpenShift the Git proxy applied only to the clone, and the build saw the strategy env value` |
+| <a id="w86" name="w86"></a>W86 | `no directory given` (an error, not a warning: `--report` was given an empty path) |
+| <a id="w87" name="w87"></a>W87 | `… is not a directory` (an error, not a warning: the path given to `--report` exists but is not a directory) |
+| <a id="w88" name="w88"></a>W88 | `walking …: …` (an error, not a warning: the tree under the path given to `--report` could not be walked) |

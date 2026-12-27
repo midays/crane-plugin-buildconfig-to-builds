@@ -248,6 +248,7 @@ Each file carries a label that says how a change to it should be reviewed.
 | `buildconfig/dockerfile.go` | step 6: inline Dockerfile to ConfigMap | read every changed line |
 | `buildconfig/names.go` | DNS-1123 sanitizing and hash suffixing, and `commandArg`, which keeps an invalid name out of a pasteable command | read every changed line |
 | `buildconfig/postcommit.go` | step 12: post-commit hook warning | trust the tests |
+| `buildconfig/report.go` | the offline `--report` mode that counts conversion outcomes in a crane apply output directory; crane never execs the plugin in this mode | trust the tests |
 | `buildconfig/*_test.go` | the unit tests | trust the tests |
 
 Inside `converter.go`, read every changed line in the strategy switch and both strategy
